@@ -835,11 +835,15 @@ elseif(CONFIG_BOARD_TYPE_Freenove_ESP32S3_DISPLAY_2_8_LCD)
     set(BUILTIN_TEXT_FONT font_puhui_basic_20_4)
     set(BUILTIN_ICON_FONT font_awesome_20_4)
     set(DEFAULT_EMOJI_COLLECTION twemoji_64)
-elseif(CONFIG_BOARD_TYPE_AI_VOX3)
+ elseif(CONFIG_BOARD_TYPE_AI_VOX3)
     set(BOARD_TYPE "nulllab-ai-vox-v3")
     set(BUILTIN_TEXT_FONT font_puhui_basic_20_4)
     set(BUILTIN_ICON_FONT font_awesome_20_4)
     set(DEFAULT_EMOJI_COLLECTION twemoji_64)
+elseif(CONFIG_BOARD_TYPE_ESP32_C6_DEVKITC_1)
+    set(BOARD_TYPE "esp32-c6-devkitc-1")
+    set(BUILTIN_TEXT_FONT font_puhui_basic_14_1)
+    set(BUILTIN_ICON_FONT font_awesome_14_1)
 endif()
 
 if(MANUFACTURER)
@@ -1015,30 +1019,32 @@ if(CONFIG_BOARD_TYPE_ESP_VOCAT)
     )
 endif()
 
-idf_component_register(SRCS ${SOURCES}
-                    EMBED_FILES ${LANG_SOUNDS} ${COMMON_SOUNDS}
-                    INCLUDE_DIRS ${INCLUDE_DIRS}
-                    WHOLE_ARCHIVE
-                    PRIV_REQUIRES
-                        esp_pm
-                        esp_psram
-                        esp_netif
-                        esp_driver_gpio
-                        esp_driver_uart
-                        esp_driver_spi
-                        esp_driver_i2c
-                        esp_driver_i2s
-                        esp_driver_jpeg
-                        esp_driver_ppa
-                        esp_app_format
-                        app_update
-                        spi_flash
-                        console
-                        efuse
-                        bt
-                        fatfs
-                        ${MAIN_PRIV_REQUIRES_EXTRA}
-                    )
+ idf_component_register(SRCS ${SOURCES}
+                     EMBED_FILES ${LANG_SOUNDS} ${COMMON_SOUNDS}
+                     INCLUDE_DIRS ${INCLUDE_DIRS}
+                     WHOLE_ARCHIVE
+                     PRIV_REQUIRES
+                         esp_pm
+                         esp_psram
+                         esp_netif
+                         esp_driver_gpio
+                         esp_driver_uart
+                         esp_driver_spi
+                         esp_driver_i2c
+                         esp_driver_i2s
+                         esp_driver_jpeg
+                         esp_driver_ppa
+                         esp_app_format
+                         app_update
+                         spi_flash
+                         console
+                         efuse
+                         bt
+                         fatfs
+                         ${MAIN_PRIV_REQUIRES_EXTRA}
+)
+
+target_compile_options(${COMPONENT_LIB} PRIVATE -fexceptions -frtti)
 
 # Use target_compile_definitions to define BOARD_TYPE, BOARD_NAME
 # If BOARD_NAME is empty, use BOARD_TYPE
